@@ -1,0 +1,8 @@
+{
+  "name": "EnterpriseSupportTools",
+  "targetType": "lambdaFunctionArn",
+  "lambdaFunctionArn": {
+    "lambdaArn": "REPLACE_WITH_TOOL_FUNCTION_ARN",
+    "toolSchemaFile": "gateway/tools.json"
+  }
+}

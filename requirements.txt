@@ -1,0 +1,4 @@
+bedrock-agentcore==1.26.0
+strands-agents==1.65.0
+mcp>=1.13,<2
+boto3>=1.44,<2

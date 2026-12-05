@@ -1,0 +1,33 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: Fictional customer lookup and SNS notification tools for the Bedrock multi-agent lab.
+
+Resources:
+  NotificationsTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      DisplayName: Bedrock multi-agent lab notifications
+
+  ToolFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: bedrock-multi-agent-tools
+      CodeUri: lambda/
+      Handler: handler.lambda_handler
+      Runtime: python3.13
+      Timeout: 15
+      MemorySize: 128
+      Environment:
+        Variables:
+          NOTIFICATIONS_TOPIC_ARN: !Ref NotificationsTopic
+      Policies:
+        - SNSPublishMessagePolicy:
+            TopicName: !GetAtt NotificationsTopic.TopicName
+
+Outputs:
+  ToolFunctionArn:
+    Description: Lambda ARN to use as the AgentCore Gateway target.
+    Value: !GetAtt ToolFunction.Arn
+  NotificationsTopicArn:
+    Description: SNS topic receiving notification requests.
+    Value: !Ref NotificationsTopic

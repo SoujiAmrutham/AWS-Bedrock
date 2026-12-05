@@ -1,0 +1,35 @@
+{
+  "name": "BedrockMultiAgent",
+  "version": 2,
+  "managedBy": "CDK",
+  "runtimes": [
+    {
+      "name": "orchestrator",
+      "description": "Strands supervisor with customer and notification specialists",
+      "build": "CodeZip",
+      "entrypoint": "main.py",
+      "codeLocation": "app/agent",
+      "runtimeVersion": "PYTHON_3_13",
+      "protocol": "HTTP",
+      "authorizerType": "AWS_IAM",
+      "networkMode": "PUBLIC",
+      "instrumentation": {
+        "enableOtel": false
+      },
+      "lifecycleConfiguration": {
+        "idleRuntimeSessionTimeout": 300,
+        "maxLifetime": 900
+      },
+      "envVars": [
+        {
+          "name": "MODEL_ID",
+          "value": "us.anthropic.claude-haiku-4-5-20251001-v1:0"
+        }
+      ],
+      "tags": {
+        "sample": "bedrock-multi-agent",
+        "purpose": "learning-lab"
+      }
+    }
+  ]
+}
