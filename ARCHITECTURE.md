@@ -1,5 +1,7 @@
 # Architecture note
 
+This note describes the educational implementation. Production deployment decisions and policy templates are in the [Enterprise Agent Deployment Architecture Review](docs/enterprise-architecture-review.md).
+
 ## Components and trust boundaries
 
 1. **AgentCore Runtime** is an IAM-authorized HTTP runtime in `us-west-2`. Its execution role invokes the selected Bedrock model, reads/writes the sample's DynamoDB table, and connects to the configured Gateway.

@@ -31,6 +31,7 @@ AgentCore Runtime (Python 3.13 / Strands)
 ```
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for the trust boundaries, resource layout, and sequence.
+For a production-focused decision record, Cedar policy templates, incident runbook, and evaluation gates, see the [Enterprise Agent Deployment Architecture Review](docs/enterprise-architecture-review.md).
 
 ## Prerequisites
 
